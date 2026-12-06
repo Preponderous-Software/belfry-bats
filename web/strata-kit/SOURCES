@@ -20,3 +20,8 @@ web/strata-kit/smoke/checks/loader.cjs                       Preponderous-Softwa
 web/strata-kit/smoke/adapters/playwright-browser.cjs         Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/playwright-browser.cjs
 web/strata-kit/smoke/adapters/fs-artifacts.cjs               Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/fs-artifacts.cjs
 web/strata-kit/smoke/adapters/playwright-loader-probe.cjs    Preponderous-Software/strata@82df71a821c4918cf8fb918525e75a1d7e1603a3:web/kit/smoke/adapters/playwright-loader-probe.cjs
+# The vendoring script and its CI check (Strata's web/kit/, strata#139), pinned
+# on their own until a Strata release carries them; a later pin move to such a
+# release re-pins them to strata: when they are unchanged there.
+web/strata-kit/update.sh             Preponderous-Software/strata@75694929d52f063e96753de5bddec32f2835e8be:web/kit/update.sh
+tools/check-strata-web.sh            Preponderous-Software/strata@75694929d52f063e96753de5bddec32f2835e8be:web/kit/check-strata-web.sh
