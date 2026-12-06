@@ -1,6 +1,6 @@
 fa03e8ed92759359359f29f40668c947e63b0c9f3eabafcce2f911110637f5c3  web/strata-kit/strata-loader.js
 8e3fc647b4775773eabc147e564ffbddd0653b252eff96c5432213ee362798df  web/strata-kit/LICENSE
-b59785aeacfcd19595010ec5e93a66ced2bbfc7671f5801e79ac501417ff2f40  web/strata-boot.js
+1fa6c5d217159d8e390a51634d98b86f95854ed93de61bafd2ed309d5639ae14  web/strata-boot.js
 df04206fe92c297bf20316b7f6fc894cd80bb730456a00d40ffbfb479e4121ea  web/strata_page.cmake
 551a4c02d86d54f638b7b374f765e83ed1b69093e2e6b567caf17644fca12d16  web/strata-kit/smoke/service.cjs
 d38a7cdbbf7bc69f5278b7d8671e068c250b6c2ed5ac79b0d524ec8f1a96cdc8  web/strata-kit/smoke/core/args.cjs
@@ -10,3 +10,5 @@ e71f366d1afc05124094080728562ebfd19df66bbf8120fd92b58d8a1744e2c5  web/strata-kit
 9b50ad683c96fe4bfc255a91cae2ebfb91e5e3f8c8e6e2b08e688d585af9e1f7  web/strata-kit/smoke/adapters/playwright-browser.cjs
 1c5461a071983d554849835857b551cd04496d5348c75207d7bf7c0c2723112d  web/strata-kit/smoke/adapters/fs-artifacts.cjs
 a7f33b57e401ef1af0bff6e6747716675f514c298cbadd27eb0ad06ddc850aee  web/strata-kit/smoke/adapters/playwright-loader-probe.cjs
+a867bf5747b195ccb51c4845bd4b9a3b3a73965769f9a2655ba7850dd15fdf96  web/strata-kit/update.sh
+c91fe2ce70142dc79812fe5dad5b9a19d38b51915456691492fc5ae48a4664bb  tools/check-strata-web.sh
