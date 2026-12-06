@@ -60,6 +60,8 @@ emcmake cmake -S . -B build-web -DBELFRY_WEB=ON && cmake --build build-web -j
 CI (`.github/workflows/browser.yml`) builds the page, runs the tests as wasm under Node, smoke-tests it in headless
 Chromium on a desktop and an iPhone 13 profile (`web/smoke/smoke.cjs`), checks the layout on four more phones
 (`web/smoke/layout.cjs`), and deploys `main` to the arcade.
+The smoke test runs on Strata's web kit smoke harness, vendored in `web/strata-kit/smoke/` through
+`web/strata-kit/SOURCES`; `smoke.cjs` keeps only Belfry Bats' own checks.
 
 ## Releases
 
