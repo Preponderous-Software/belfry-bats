@@ -11,6 +11,7 @@ using namespace belfry;
 int main() {
     float lastLength = 0;
     int lastOwls = -1;
+    int bats = 0;
     for (int n = 0; n < kNights; ++n) {
         const Level a = makeLevel(n), b = makeLevel(n);
         // The same night every time.
@@ -22,6 +23,7 @@ int main() {
         CHECK(a.towerX > lastLength);
         CHECK(static_cast<int>(a.owls.size()) >= lastOwls);
         lastLength = a.towerX;
+        bats += a.startBats + static_cast<int>(a.perches.size());
         lastOwls = static_cast<int>(a.owls.size());
         CHECK(a.owls.size() >= 1);
         CHECK(a.dawnSeconds > a.towerX / kMaxSpeed * 1.5f);  // time to spare at full speed
@@ -53,6 +55,9 @@ int main() {
                     static_cast<double>(a.towerX), a.props.size(), a.owls.size(), a.perches.size(),
                     static_cast<double>(a.dawnSeconds));
     }
+    // The leaderboard's highest allowed score (max in the gateway's boards.yaml) is every bat of all the
+    // nights. If this changes, raise the board's max there too, or the best games are refused.
+    CHECK(bats == 94);
     // Distances: inside is negative.
     {
         Level l = makeLevel(0);
