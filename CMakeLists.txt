@@ -119,5 +119,7 @@ if(BELFRY_WEB)
     COMMAND "${CMAKE_COMMAND}" "-DHTML=$<TARGET_FILE:belfry-web>"
             "-DWASM=$<TARGET_FILE_DIR:belfry-web>/$<TARGET_FILE_BASE_NAME:belfry-web>.wasm"
             "-DWEB=${CMAKE_CURRENT_SOURCE_DIR}/web" -P "${CMAKE_CURRENT_SOURCE_DIR}/web/strata_page.cmake"
+    COMMAND "${CMAKE_COMMAND}" "-DHTML=$<TARGET_FILE:belfry-web>"
+            "-DWEB=${CMAKE_CURRENT_SOURCE_DIR}/web" -P "${CMAKE_CURRENT_SOURCE_DIR}/web/arcade_scores.cmake"
     VERBATIM)
 endif()
