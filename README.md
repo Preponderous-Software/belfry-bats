@@ -32,7 +32,7 @@ chimneys, keep clear of the owls on watch, and gather the stray bats hanging fro
   owls (`world.cpp`, fixed 60 Hz steps, deterministic), and a simple pilot (`autopilot.cpp`) that the tests use to show
   every night can be won.
 - `src/audio/`: the sounds, synthesised from the world's events (no recordings), played through miniaudio (Web Audio).
-- `src/play/`: the picture, on [Strata](https://github.com/Preponderous-Software/strata) v0.7.0 (WebGL 2): the village as
+- `src/play/`: the picture, on [Strata](https://github.com/Preponderous-Software/strata) v0.14.0 (WebGL 2): the village as
   a few flat-shaded meshes, each bat and owl a body and two wings moved by model matrices, Strata's sky with the sun
   below the horizon, point lights for the windows and the belfry's lantern.
 - `app/web_main.cpp` and `web/shell.html`: the browser page, behind Strata's web kit loading shell.
