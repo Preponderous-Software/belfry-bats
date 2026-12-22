@@ -13,7 +13,8 @@ chimneys, keep clear of the owls on watch, and gather the stray bats hanging fro
   morning on 1 November), and the bar at the top fills with it.
 - **Five nights**, each one longer and trickier: more owls, taller pines, closer gaps. Each night is the same for
   everyone, so a family can compare scores.
-- **Score = bats brought home**, over all five nights. Your best stays in your browser.
+- **Score = bats brought home**, over all five nights. Your best is kept in your browser, with no sign-in. A player
+  who is signed in to the arcade also goes on the leaderboard when the fifth night ends.
 - **Bumps are gentle.** A bat that hits a roof is dazed and drops behind; fly back past it and it rejoins. Only a bat
   left far behind, or one an owl frightens off, is lost for the night.
 - **Sound**, all synthesised: the flock's wingbeats, chirps as strays join, owls, the first birds, and the church bell.
@@ -62,6 +63,15 @@ Chromium on a desktop and an iPhone 13 profile (`web/smoke/smoke.cjs`), checks t
 (`web/smoke/layout.cjs`), and deploys `main` to the arcade.
 The smoke test runs on Strata's web kit smoke harness, vendored in `web/strata-kit/smoke/` through
 `web/strata-kit/SOURCES`; `smoke.cjs` keeps only Belfry Bats' own checks.
+
+## Leaderboard and personal best
+
+The page uses `web/arcade-scores.js`, an unchanged copy of
+[arcade-social](https://github.com/Stephenson-Software/arcade-social)'s `clients/js/arcade-scores.js` 0.2.0,
+which the build puts inline. The personal best lives in `localStorage` under `arcade-best:most-home`, beside the
+keys the game already used. The board is `most-home` for `belfry-bats`; it has to be declared in the gateway's
+`config/play/boards.yaml`, and until it is, the service refuses the score and the game carries on. Nothing is
+sent from anywhere but `https://belfry-bats.play.danielstephenson.dev`, or for a signed-out player.
 
 ## Releases
 

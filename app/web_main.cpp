@@ -5,8 +5,8 @@
 // and down the canvas); while it is down (a finger) or over the canvas (a
 // mouse), the flock heads for the point under it, every frame, so holding it
 // ahead of the flock keeps them flying. The page reads the game's state as
-// JSON (belfry_status) for its words. Nothing is saved but the page's best
-// score, which the page keeps itself.
+// JSON (belfry_status) for its words. The game saves and sends nothing; the
+// best score and the leaderboard are the page's.
 #include <cinttypes>
 #include <cstdio>
 #include <memory>

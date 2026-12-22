@@ -55,6 +55,9 @@
   .card td.n { text-align: right; font-variant-numeric: tabular-nums; }
   .card .row { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
   .card .go { background: #5a3a1a; border-color: var(--lamp); font-weight: 700; padding: 8px 22px; min-height: 48px; }
+  .card .account { margin: 4px 0 0; font-size: 13px; }
+  .account[hidden] { display: none; }
+  .account a { display: inline-block; padding: 6px 8px; color: var(--dim); }
   .for-touch { display: none; }
   body.touch .for-touch { display: block; }
   body.touch .for-keys { display: none; }
@@ -67,7 +70,7 @@
   @media (max-height: 520px) {
     .card { padding: 10px 16px; font-size: 13px; max-height: 94%; top: 50%; }
     .card h1 { font-size: 20px; } .card h2 { font-size: 17px; } .card .big { font-size: 22px; margin: 4px 0; }
-    .card p { margin: 3px 0; } .card .dim { display: none; } .card .row { margin-top: 6px; }
+    .card p { margin: 3px 0; } .card .dim { display: none; } .card #best, .card #doneBest { display: block; } .card .row { margin-top: 6px; }
     .card table { display: none; }
   }
 </style>
@@ -110,6 +113,7 @@
     <div class="big" id="doneScore"></div>
     <table id="doneTable"></table>
     <p class="dim" id="doneBest"></p>
+    <p class="account" id="signIn" hidden><a href="#" id="signInLink">Sign in for the leaderboard</a></p>
     <div class="row"><button class="go" id="againBtn">Play again</button></div>
   </div>
   <div id="help" class="card" role="dialog" aria-labelledby="helpHead">
@@ -121,10 +125,13 @@
       behind is lost. Owls scare bats off for the night. Strays hang from eaves and trees and shimmer: fly close to gather them.</p>
     <p>The bar at the top is the dawn. Bring the flock into the glowing belfry before it fills.</p>
     <p class="dim">Built on the <a href="https://github.com/Preponderous-Software/strata" target="_blank" rel="noopener">Strata</a> engine;
-      <a href="https://github.com/Preponderous-Software/belfry-bats" target="_blank" rel="noopener">source</a>. Nothing is saved but your best score, in this browser.</p>
+      <a href="https://github.com/Preponderous-Software/belfry-bats" target="_blank" rel="noopener">source</a>. Your best score is kept in this browser. If you are signed in, it also goes on the leaderboard.</p>
     <div class="row"><button class="go" id="helpClose">Back to the night</button></div>
   </div>
 </div>
+<!-- The leaderboard and personal-best client, vendored from arcade-social
+     (clients/js/arcade-scores.js); the build puts it inline. -->
+<script src="arcade-scores.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -134,7 +141,28 @@
   function api(name, ret, args) { return Module.cwrap(name, ret, args || []); }
   function shown(id) { return $(id).style.display === 'block'; }
   function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
-  function best() { try { return Number(localStorage.getItem('belfry-best') || 0); } catch (e) { return 0; } }
+  // The score on the leaderboard: every bat brought home over the five nights.
+  var BOARD = 'most-home';
+  var scores = window.ArcadeScores;
+  // The better of the best this game has always saved and the client's (which also lasts, until
+  // the page closes, where storage is blocked).
+  function best() {
+    var old = 0;
+    try { old = Number(localStorage.getItem('belfry-best') || 0) || 0; } catch (e) {}
+    return Math.max(old, (scores && scores.personalBest(BOARD)) || 0);
+  }
+  // A finished game: kept in this browser, and sent to the leaderboard only for a signed-in player
+  // (the client sends nothing otherwise). Neither ever holds up the game.
+  function record(score) {
+    if (!scores || score < 1) return;
+    scores.keepBest(BOARD, score, 'desc');
+    scores.submit(BOARD, score);
+  }
+  function offerSignIn() {
+    $('signIn').hidden = true;
+    if (!scores) return;
+    scores.whoami().then(function (me) { $('signIn').hidden = !(me && me.signedIn === false); });
+  }
   function setTouch(on) { touchMode = on; document.body.classList.toggle('touch', on); }
   function sizeCanvas() {
     if (!ready) return;
@@ -200,7 +228,7 @@
   }
   window.addEventListener('keydown', function (e) {
     if (window.miniaudio && window.miniaudio.unlock) window.miniaudio.unlock();
-    if (!ready) return;
+    if (!ready || (e.target && e.target.tagName === 'A')) return;
     if (dirs[e.code]) { e.preventDefault(); keys[e.code] = true; keySteer(); return; }
     if (e.code === 'KeyM') { $('soundBtn').click(); return; }
     if (e.code === 'Space' || e.code === 'Enter') {
@@ -269,7 +297,9 @@
       var rows = '';
       for (var i = 0; i < s.nights; i++) rows += '<tr><td>Night ' + (i + 1) + '</td><td class="n">' + s.nightHome[i] + ' of ' + s.nightOf[i] + '</td></tr>';
       $('doneTable').innerHTML = rows;
-      $('doneBest').textContent = s.score > b ? (b ? 'A new best (it was ' + b + ').' : '') : 'Best so far: ' + b + '.';
+      $('doneBest').textContent = s.score > b ? (b ? 'A new best (it was ' + b + ').' : 'Your first best!') : 'Best so far: ' + b + '.';
+      record(s.score);
+      offerSignIn();
     }
     call.pause(shown('help') ? 1 : 0);
   }
@@ -278,6 +308,7 @@
     $('startBtn').addEventListener('click', function () { call.start(); refresh(); });
     $('nextBtn').addEventListener('click', function () { call.next(); refresh(); });
     $('againBtn').addEventListener('click', function () { call.restart(); call.start(); refresh(); });
+    $('signInLink').addEventListener('click', function (e) { e.preventDefault(); scores.signIn(); });
     $('soundBtn').addEventListener('click', function () {
       var s = JSON.parse(call.status());
       call.sound(s.muted ? 1 : 0);

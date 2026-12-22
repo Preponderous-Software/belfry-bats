@@ -113,10 +113,13 @@ if(BELFRY_WEB)
   # inline into the page, with the download's size (web/strata_page.cmake).
   set_property(TARGET belfry-web APPEND PROPERTY LINK_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/web/strata-kit/strata-loader.js"
-    "${CMAKE_CURRENT_SOURCE_DIR}/web/strata-boot.js")
+    "${CMAKE_CURRENT_SOURCE_DIR}/web/strata-boot.js"
+    "${CMAKE_CURRENT_SOURCE_DIR}/web/arcade-scores.js")
   add_custom_command(TARGET belfry-web POST_BUILD
     COMMAND "${CMAKE_COMMAND}" "-DHTML=$<TARGET_FILE:belfry-web>"
             "-DWASM=$<TARGET_FILE_DIR:belfry-web>/$<TARGET_FILE_BASE_NAME:belfry-web>.wasm"
             "-DWEB=${CMAKE_CURRENT_SOURCE_DIR}/web" -P "${CMAKE_CURRENT_SOURCE_DIR}/web/strata_page.cmake"
+    COMMAND "${CMAKE_COMMAND}" "-DHTML=$<TARGET_FILE:belfry-web>"
+            "-DWEB=${CMAKE_CURRENT_SOURCE_DIR}/web" -P "${CMAKE_CURRENT_SOURCE_DIR}/web/arcade_scores.cmake"
     VERBATIM)
 endif()
