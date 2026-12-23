@@ -12,6 +12,7 @@
 #include <memory>
 #include <string>
 
+#include <emscripten/em_js.h>
 #include <emscripten/emscripten.h>
 #include <emscripten/html5.h>
 
@@ -19,10 +20,20 @@
 #include "audio/device.h"
 #include "play/view.h"
 #include "sim/autopilot.h"
+#include "sim/milestones.h"
 #include "sim/world.h"
 #include "strata/strata.hpp"
 
 using namespace belfry;
+
+// Tells the arcade's page how far the player got (milestones.h). Nothing
+// listens anywhere else, and it never reaches into the game.
+EM_JS(void, arcadeReached, (const char* id), {
+    try {
+        window.dispatchEvent(new CustomEvent("arcade:reached", {detail: UTF8ToString(id)}));
+    } catch (e) {
+    }
+});
 
 namespace {
 
@@ -32,6 +43,7 @@ struct Game {
     audio::Sound sound;
     bool soundTried = false;
     World world;
+    Milestones milestones;
     double last = 0, acc = 0, real = 0;
     float px = 0.5f, py = 0.5f;
     bool pointing = false, paused = false, pilot = false, mouse = false;
@@ -76,6 +88,11 @@ void frame(void*) {
     if (dt < 0) dt = 0;
     g->real += dt;
     tick(dt);
+    // A night the built-in pilot flies is not the player's: take it as read.
+    if (g->pilot)
+        g->milestones.start(milestonesReached(g->world));
+    else
+        g->milestones.watch(milestonesReached(g->world), [](const char* id) { arcadeReached(id); });
     if (g->scene->loadedNight() != g->world.night) g->scene->load(g->world);
     g->scene->follow(g->world, static_cast<float>(dt));
     g->scene->draw(g->world, static_cast<float>(g->real), g->mouse && g->pointing);
