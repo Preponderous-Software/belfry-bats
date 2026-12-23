@@ -7,6 +7,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
+- On the arcade, the page tells it how far a game got (a stray gathered, a bat home, nights reached), as a
+  daily total that says nothing about who played.
 - A leaderboard for every bat brought home over the five nights, for players signed in to the arcade. The
   last card shows its top five to everyone.
 - A personal best that needs no sign-in, kept in the browser; the score card shows it, with a quiet

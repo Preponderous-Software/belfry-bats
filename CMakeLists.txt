@@ -58,7 +58,7 @@ belfry_warnings(belfry_audio)
 
 if(BELFRY_BUILD_TESTS)
   enable_testing()
-  foreach(t level flock audio)
+  foreach(t level flock audio milestones)
     add_executable(test_${t} tests/test_${t}.cpp)
     target_link_libraries(test_${t} PRIVATE belfry_sim belfry_audio)
     target_include_directories(test_${t} PRIVATE tests)
