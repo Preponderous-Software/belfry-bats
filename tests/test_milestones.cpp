@@ -34,11 +34,13 @@ int main() {
     const std::vector<std::string> pilots = {"bat-home", "night-2", "stray-gathered", "night-4", "all-nights"};
     const std::vector<std::string> all(std::begin(kMilestoneIds), std::end(kMilestoneIds));
     CHECK(said == pilots);
-    if (said != pilots) TEST_MAIN_END();
+    if (said != pilots) {
+        TEST_MAIN_END();
+    }
     // Each at its own moment, and not before.
     CHECK(at[0].night == 0 && at[0].home >= 1 && at[0].gathered == 0);
     CHECK(at[1].night == 1 && at[1].tick == 0);
-    CHECK(at[2].night == 1 && at[2].gathered == 1);
+    CHECK(at[2].night == 1 && at[2].gathered >= 1);  // two can join in one step
     CHECK(at[3].night == 3 && at[3].tick == 0);
     CHECK(at[4].phase == Phase::Finished);
 
